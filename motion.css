@@ -1,0 +1,49 @@
+/* Motion is optional. All content stays visible without scripting. */
+.site-header::after {
+  content: ""; position: absolute; inset: auto 0 -1px; height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--gold));
+  transform-origin: left; transform: scaleX(var(--read, 0));
+}
+.nav-links a:not(.nav-cta) {
+  background: linear-gradient(var(--cyan),var(--cyan)) left bottom / 0 2px no-repeat;
+  transition: background-size .24s, color .2s;
+}
+.nav-links a:is(:hover,:focus-visible) { background-size: 100% 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+  .hero-copy > .eyebrow, #hero-title span, .hero-tagline span,
+  .hero-status, .steam-store, .hero-art-shell {
+    animation: arrive .55s cubic-bezier(.2,.75,.25,1) var(--delay,0s) backwards;
+  }
+  #hero-title span { --delay: .08s; }
+  #hero-title span + span { --delay: .2s; }
+  .hero-tagline span { display: inline-block; --delay: .3s; }
+  .hero-tagline span:last-child { --delay: .41s; }
+  .hero-art-shell { --delay: .34s; }
+  .hero-status { --delay: .5s; }
+  .steam-store { --delay: .58s; }
+  .feature-card { transition: transform .24s, box-shadow .24s, border-color .24s; }
+  .feature-card:hover { box-shadow: 0 10px 30px #ff805a16; }
+  .contact-btn, .copy-email, .shots-nav, .shots-thumb {
+    transition: transform .16s, color .25s, box-shadow .25s, border-color .25s;
+  }
+  .contact-btn:hover { box-shadow: inset 18em 0 var(--ivory); }
+  .copy-email:hover, .contact-btn-lime:hover {
+    box-shadow: inset 18em 0 var(--cyan); color: var(--navy);
+  }
+  .shots-thumb:hover { border-color: var(--cyan); }
+  :is(.contact-btn, .copy-email, .shots-nav, .shots-thumb, .nav-cta):active { transform: scale(.96); }
+  @media (min-width: 901px) {
+    .header-inner { transition: min-height .28s; }
+    .site-header.compact .header-inner { min-height: 62px; }
+    .site-header.compact { backdrop-filter: blur(20px); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .feature-card:hover { transform: none; }
+  .nav-links a { transition: none; }
+}
